@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura — By Rushan haque</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-container" id="appContainer">
+    <!-- Custom Title Bar -->
+    <div class="title-bar" id="titleBar">
+      <div class="drag-handle">
+        <div class="drag-dots">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="title-info">
+        <div class="app-logo">✨</div>
+        <span class="app-name">Aura</span>
+        <div class="status-badge" id="statusBadge">
+          <div class="status-dot"></div>
+          <span id="statusText">Ready</span>
+        </div>
+      </div>
+
+      <!-- Stealth Mode Reading Bar -->
+      <div class="stealth-answer-container">
+        <div class="stealth-answer-text" id="stealthAnswerText">
+          Ready for Interview...
+        </div>
+      </div>
+
+      <div class="window-controls">
+        <button class="win-btn stealth" id="btnStealth" title="Stealth Mode (Eye-Level Bar)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="win-btn minimize" id="btnMinimize" title="Hide (Ctrl+Shift+H)">
+          <svg width="10" height="1" viewBox="0 0 10 1">
+            <rect width="10" height="1" fill="currentColor" />
+          </svg>
+        </button>
+        <button class="win-btn close" id="btnClose" title="Close">
+          <svg width="10" height="10" viewBox="0 0 10 10">
+            <line x1="0" y1="0" x2="10" y2="10" stroke="currentColor" stroke-width="1.2" />
+            <line x1="10" y1="0" x2="0" y2="10" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- AI Source Toggle -->
+    <div class="source-bar">
+      <div class="source-toggle" id="sourceToggle">
+        <button class="source-btn active" data-source="ollama">
+          <span class="source-icon">🖥️</span> Ollama
+        </button>
+        <button class="source-btn" data-source="pollinations">
+          <span class="source-icon">🌐</span> Pollinations
+        </button>
+      </div>
+      <div class="model-info" id="modelInfo">
+        <span class="model-name" id="modelName">qwen2.5-coder:7b</span>
+        <span class="connection-status" id="connectionStatus">●</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-area">
+      <!-- Detected Question -->
+      <div class="card question-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon">🎤</span>
+            <span>Detected Question</span>
+          </div>
+          <button class="card-action" id="btnClearQuestion" title="Clear">✕</button>
+        </div>
+        <div class="card-body">
+          <div class="transcript-text" id="transcriptText">
+            <span class="placeholder">Press the mic button or Ctrl+Shift+L to start listening...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggested Answer -->
+      <div class="card answer-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon">🧠</span>
+            <span>Suggested Answer</span>
+          </div>
+          <div class="card-actions">
+            <button class="card-action" id="btnCopyAnswer" title="Copy answer">📋</button>
+            <button class="card-action" id="btnClearAnswer" title="Clear">✕</button>
+          </div>
+        </div>
+        <div class="card-body answer-body">
+          <div class="answer-text" id="answerText">
+            <span class="placeholder">AI answer will appear here...</span>
+          </div>
+          <div class="typing-indicator" id="typingIndicator" style="display:none">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manual Input -->
+    <div class="manual-input-bar">
+      <input type="text" id="manualInput" class="manual-input" placeholder="Type a question manually..." />
+      <button class="send-btn" id="btnSendManual" title="Send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Control Bar -->
+    <div class="control-bar">
+      <button class="ctrl-btn" id="btnListen" title="Start/Stop Listening (Ctrl+Shift+L)">
+        <div class="mic-icon" id="micIcon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2" />
+            <path d="M5 10C5 13.866 8.134 17 12 17C15.866 17 19 13.866 19 10" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+            <line x1="12" y1="17" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="pulse-ring" id="pulseRing"></div>
+      </button>
+
+      <button class="ctrl-btn secondary" id="btnGetAnswer" title="Get Answer (Ctrl+Shift+G)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span>Answer</span>
+      </button>
+
+      <button class="ctrl-btn secondary" id="btnClear" title="Clear All (Ctrl+Shift+X)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <polyline points="3,6 5,6 21,6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M19 6V20C19 21.1 18.1 22 17 22H7C5.9 22 5 21.1 5 20V6" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="10" y1="11" x2="10" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <line x1="14" y1="11" x2="14" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>Clear</span>
+      </button>
+    </div>
+
+    <!-- Hotkey Hints -->
+    <div class="hotkey-bar">
+      <span class="hotkey"><kbd>Ctrl+Shift+H</kbd> Hide</span>
+      <span class="hotkey"><kbd>Ctrl+Shift+L</kbd> Mic</span>
+      <span class="hotkey"><kbd>Ctrl+Shift+G</kbd> Answer</span>
+    </div>
+
+    <!-- Developer Nametag -->
+    <div class="dev-nametag">
+      Developed by <a href="https://www.rushanhaque.online" target="_blank" id="devLink">Rushan Haque</a>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>

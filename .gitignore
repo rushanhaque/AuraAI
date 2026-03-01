@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Production / Build
+dist/
+build/
+release/
+
+# Electron / Desktop
+*.exe
+*.dmg
+*.app
+*.asar
+*.blockmap
+latest.yml
+builder-debug.yml
+builder-effective-config.yaml
+.icon-ico/
+win-unpacked/
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# System Files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Misc
+.env
+.temp
+tmp/

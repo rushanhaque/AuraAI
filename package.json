@@ -1,0 +1,50 @@
+{
+    "name": "aura",
+    "version": "1.0.0",
+    "description": "Aura — Premium AI Interview Copilot",
+    "author": "Rushan Haque <rushanhaque.online>",
+    "repository": "https://github.com/rushanhaque/AuraAI",
+    "homepage": "https://www.rushanhaque.online",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "launch": "node launch.js",
+        "dev": "electron . --dev",
+        "build": "electron-builder --win",
+        "publish": "electron-builder --win -p always"
+    },
+    "devDependencies": {
+        "electron": "^33.0.0",
+        "electron-builder": "^25.0.0"
+    },
+    "build": {
+        "appId": "com.aura.copilot",
+        "productName": "Aura",
+        "win": {
+            "target": [
+                "portable",
+                "nsis"
+            ],
+            "icon": "assets/icon.png"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true,
+            "shortcutName": "Aura — AI Copilot"
+        },
+        "publish": [
+            {
+                "provider": "github",
+                "owner": "rushanhaque",
+                "repo": "AuraAI"
+            }
+        ],
+        "files": [
+            "**/*",
+            "!node_modules/.cache"
+        ]
+    },
+    "dependencies": {
+        "@xenova/transformers": "^2.17.2"
+    }
+}
